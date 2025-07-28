@@ -14,45 +14,45 @@ public class FootballMatch {
      * то возвращать 1
      * если не угадал ничего - возвращать 0.</p>
      */
-    private enum matchNumeralResult {
+    private enum MatchNumeralResult {
         LOST,
         WON,
         EXACT_SCORE,
     }
 
-    private enum matchWinnerIndex {
+    private enum MatchWinnerIndex {
         TIE,
         FIRST,
         SECOND
     }
 
-    private matchWinnerIndex getWinnerIndex (int bet1, int bet2) {
-        if (bet1 == bet2) return  matchWinnerIndex.TIE;
+    private MatchWinnerIndex getWinnerIndex (int bet1, int bet2) {
+        if (bet1 == bet2) return  MatchWinnerIndex.TIE;
 
         return bet1 > bet2
-                ? matchWinnerIndex.FIRST
-                : matchWinnerIndex.SECOND;
+                ? MatchWinnerIndex.FIRST
+                : MatchWinnerIndex.SECOND;
     }
 
-    private boolean getIsUserWon (int result1, int result2, matchWinnerIndex winnerIndex) {
-        if (winnerIndex == matchWinnerIndex.TIE) {
+    private boolean getIsUserWon (int result1, int result2, MatchWinnerIndex winnerIndex) {
+        if (winnerIndex == MatchWinnerIndex.TIE) {
             return result1 == result2;
         }
 
-        return winnerIndex == matchWinnerIndex.FIRST
+        return winnerIndex == MatchWinnerIndex.FIRST
                 ? result1 > result2
                 : result2 > result1;
     }
 
     public int matchResult(int result1, int result2, int bet1, int bet2) {
         if (bet1 == result1 && bet2 == result2) {
-            return matchNumeralResult.EXACT_SCORE.ordinal();
+            return MatchNumeralResult.EXACT_SCORE.ordinal();
         }
 
-        matchWinnerIndex winnerIndex = getWinnerIndex(bet1, bet2);
+        MatchWinnerIndex winnerIndex = getWinnerIndex(bet1, bet2);
 
         return getIsUserWon(result1, result2, winnerIndex)
-                ? matchNumeralResult.WON.ordinal()
-                : matchNumeralResult.LOST.ordinal();
+                ? MatchNumeralResult.WON.ordinal()
+                : MatchNumeralResult.LOST.ordinal();
     }
 }

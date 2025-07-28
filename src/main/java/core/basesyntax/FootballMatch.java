@@ -14,7 +14,45 @@ public class FootballMatch {
      * то возвращать 1
      * если не угадал ничего - возвращать 0.</p>
      */
+    private enum matchNumeralResult {
+        LOST,
+        WON,
+        EXACT_SCORE,
+    }
+
+    private enum matchWinnerIndex {
+        TIE,
+        FIRST,
+        SECOND
+    }
+
+    private matchWinnerIndex getWinnerIndex (int bet1, int bet2) {
+        if (bet1 == bet2) return  matchWinnerIndex.TIE;
+
+        return bet1 > bet2
+                ? matchWinnerIndex.FIRST
+                : matchWinnerIndex.SECOND;
+    }
+
+    private boolean getIsUserWon (int result1, int result2, matchWinnerIndex winnerIndex) {
+        if (winnerIndex == matchWinnerIndex.TIE) {
+            return result1 == result2;
+        }
+
+        return winnerIndex == matchWinnerIndex.FIRST
+                ? result1 > result2
+                : result2 > result1;
+    }
+
     public int matchResult(int result1, int result2, int bet1, int bet2) {
-        return 0;
+        if (bet1 == result1 && bet2 == result2) {
+            return matchNumeralResult.EXACT_SCORE.ordinal();
+        }
+
+        matchWinnerIndex winnerIndex = getWinnerIndex(bet1, bet2);
+
+        return getIsUserWon(result1, result2, winnerIndex)
+                ? matchNumeralResult.WON.ordinal()
+                : matchNumeralResult.LOST.ordinal();
     }
 }

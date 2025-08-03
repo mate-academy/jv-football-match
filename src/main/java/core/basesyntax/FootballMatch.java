@@ -28,6 +28,6 @@ public class FootballMatch {
         if (bet1 > bet2 && result1 > result2) {
             return 1;
         }
-        return 0;
+        return 9;
     }
 }
